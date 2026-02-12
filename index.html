@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gastos Japão</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px;
+      background: #f7f7f7;
+    }
+
+    h1, h2 {
+      margin-top: 24px;
+    }
+
+    .card {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      font-size: 16px;
+    }
+
+    button {
+      background: #007aff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💴 Gastos da Viagem</h1>
+
+<div class="card">
+  <form id="form">
+    <input id="descricao" placeholder="Descrição do gasto" required />
+    <input id="valor" type="number" placeholder="Valor em ¥" required />
+    <input id="data" type="date" required />
+
+    <select id="quem">
+      <option>Gui</option>
+      <option>Xubi</option>
+      <option>Ambos</option>
+    </select>
+
+    <select id="categoria">
+      <option>Alimentação</option>
+      <option>Transporte</option>
+      <option>Roupas</option>
+      <option>Eletrônicos</option>
+      <option>Compras diversas</option>
+      <option>Passeios</option>
+      <option>Presentes</option>
+      <option>Outros</option>
+    </select>
+
+    <button type="submit">Adicionar gasto</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Resumo Gui</h2>
+  <div class="total" id="totalGui">Total: ¥ 0</div>
+  <div id="resumoGui"></div>
+</div>
+
+<div class="card">
+  <h2>Resumo Xubi</h2>
+  <div class="total" id="totalXubi">Total: ¥ 0</div>
+  <div id="resumoXubi"></div>
+</div>
+
+<div class="card">
+  <h2>Todos os gastos</h2>
+  <div id="listaGastos"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
